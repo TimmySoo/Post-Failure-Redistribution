@@ -22,8 +22,6 @@ python Passing_Networks.py --mine-seasons 2024-25,2023-24 --team GSW --output-di
 
 The retrieval mode uses NBA Stats game logs for schedules and minutes, roster data for names and positions, and passing dashboards for passer-to-teammate pass totals. It queries selected date ranges and aggregates the resulting directed passing profiles into each model window. **It does not download play-by-play sequences or create a separate per-game passing-edge file.** Successful raw API responses are cached in `outputs/nba_api_cache/` by default, so reruns can reuse them.
 
-The code uses the `PlayerGameLogs`, `PlayerDashPtPass`, `CommonTeamRoster`, and `LeagueDashPtStats` endpoints. See the [`nba_api` endpoint guide](https://github.com/swar/nba_api/blob/master/docs/nba_api/stats/endpoint_guide.md). NBA Stats availability and responses can change; the first download may take time or fail when the service is unavailable.
-
 Default regular-season inclusion thresholds are at least 15 hub-present games in the first 20 and at least 10 later hub-absent games. Change these with `--min-present-games` and `--min-absence-games`.
 
 For playoff cases, supply `--playoff-cases-csv` with columns `season,team_id,case,training_game_ids,absence_game_ids`; an optional `hub_id` column can specify the hub. Separate game IDs with semicolons. The listed game IDs must exist in the selected NBA Stats playoff logs.
@@ -77,8 +75,6 @@ Install with:
 ```bash
 python -m pip install "numpy>=1.23" "pandas>=2.2.0" "matplotlib>=3.5" "networkx>=2.8" "nba_api>=1.12.0"
 ```
-
-The project does not yet pin an exact environment. For a fully repeatable run, record the installed package versions (for example, with `python -m pip freeze`).
 
 ## Output files
 
